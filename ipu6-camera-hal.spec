@@ -1,11 +1,11 @@
-%global commit 9899efa70921906ee6dd23c9f83aff343968f164
-%global date 20260120
+%global commit 6fefa86dfa14bb33d908a46f104a96c59b41c7eb
+%global date 20260819
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           ipu6-camera-hal
 Summary:        IPU6 Hardware Abstraction Layer
 Version:        0^%{date}git%{shortcommit}
-Release:        18%{?dist}
+Release:        1%{?dist}
 License:        Apache-2.0
 URL:            https://github.com/intel/ipu6-camera-hal
 ExclusiveArch:  x86_64
@@ -84,6 +84,9 @@ fi
 %{_datadir}/wireplumber/wireplumber.conf.d/50-ipu6-hide-raw-v4l2.conf
 
 %changelog
+* Sun Sep 06 2026 Simone Caronni <negativo17@gmail.com> - 0^20260819git6fefa86-1
+- Update to latest snapshot.
+
 * Mon Jul 13 2026 Simone Caronni <negativo17@gmail.com> - 0^20260120git9899efa-18
 - Try with posttrans for restarting user's systemd units.
 
