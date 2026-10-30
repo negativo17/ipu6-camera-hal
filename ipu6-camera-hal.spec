@@ -1,5 +1,5 @@
-%global commit 6fefa86dfa14bb33d908a46f104a96c59b41c7eb
-%global date 20260819
+%global commit 7ccab62d133e053c8628f3591b636a761f06c956
+%global date 20260925
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           ipu6-camera-hal
@@ -84,6 +84,9 @@ fi
 %{_datadir}/wireplumber/wireplumber.conf.d/50-ipu6-hide-raw-v4l2.conf
 
 %changelog
+* Fri Oct 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20260925git7ccab62-1
+- Update to latest snapshot.
+
 * Sun Sep 06 2026 Simone Caronni <negativo17@gmail.com> - 0^20260819git6fefa86-1
 - Update to latest snapshot.
 
