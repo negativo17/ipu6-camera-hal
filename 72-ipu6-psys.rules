@@ -1,1 +1,5 @@
 SUBSYSTEM=="intel-ipu6-psys", TAG+="uaccess"
+
+# The PSYS driver does not load on demand. Load it once the IPU is bound, from
+# the real root where the firmware for the ISYS driver is available:
+ACTION=="add|bind", SUBSYSTEM=="pci", DRIVER=="intel-ipu6", RUN{builtin}+="kmod load intel-ipu6-psys"

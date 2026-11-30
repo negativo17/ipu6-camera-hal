@@ -5,7 +5,7 @@
 Name:           ipu6-camera-hal
 Summary:        IPU6 Hardware Abstraction Layer
 Version:        0^%{date}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        Apache-2.0
 URL:            https://github.com/intel/ipu6-camera-hal
 ExclusiveArch:  x86_64
@@ -60,11 +60,6 @@ export CXXFLAGS="%{optflags} -Wno-error=alloc-size-larger-than=92233720368547758
 
 install -p -m 0644 -D %{SOURCE1} %{buildroot}%{_udevrulesdir}/72-ipu6-psys.rules
 
-# Load the PSYS module at boot so /dev/ipu-psys0 is available (it does not
-# auto-load):
-install -d %{buildroot}%{_modulesloaddir}
-echo intel-ipu6-psys > %{buildroot}%{_modulesloaddir}/ipu6-psys.conf
-
 # Filter out raw v4l2 devices (not usable) from the list of available cameras in Pipewire:
 install -p -m 0644 -D %{SOURCE2} %{buildroot}%{_datadir}/wireplumber/wireplumber.conf.d/50-ipu6-hide-raw-v4l2.conf
 
@@ -79,11 +74,15 @@ fi
 %doc README.md SECURITY.md
 %{_datadir}/camera/
 %{_libdir}/libcamhal/
-%{_modulesloaddir}/ipu6-psys.conf
 %{_udevrulesdir}/72-ipu6-psys.rules
 %{_datadir}/wireplumber/wireplumber.conf.d/50-ipu6-hide-raw-v4l2.conf
 
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20260925git7ccab62-2
+- Load the PSYS module from udev when the IPU is bound instead of
+  modules-load.d, which pulled the IPU drivers into the initrd without their
+  firmware.
+
 * Fri Oct 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20260925git7ccab62-1
 - Update to latest snapshot.
 
